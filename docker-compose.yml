@@ -1,0 +1,31 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      LOJA01_ENVIRONMENT: development
+      LOJA01_DATABASE_URL: sqlite+pysqlite:///./loja01.db
+      LOJA01_JWT_SECRET: dev-only-change-me-0000000000000000000000000000
+      LOJA01_ALLOWED_HOSTS: '["localhost","127.0.0.1"]'
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/healthz').status==200 else 1)"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+
+  # PostgreSQL opcional: use LOJA01_DATABASE_URL=postgresql+psycopg://...
+  db:
+    image: postgres:16-alpine
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_USER: loja01
+      POSTGRES_PASSWORD: loja01-local-only
+      POSTGRES_DB: loja01
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
