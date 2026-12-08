@@ -5,8 +5,8 @@ from collections.abc import Iterator
 import pytest
 from fastapi.testclient import TestClient
 
-from fastapi_clean_arch.config import Settings
 from fastapi_clean_arch.composition import build_app
+from fastapi_clean_arch.config import Settings
 from tests.integration.helpers import build_settings
 
 

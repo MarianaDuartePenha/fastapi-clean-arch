@@ -153,9 +153,7 @@ class TestJwt:
             ).encode()
         )
         signing_input = f"{header}.{payload}"
-        signature = b64(
-            hmac.new(SECRET.encode(), signing_input.encode(), hashlib.sha256).digest()
-        )
+        signature = b64(hmac.new(SECRET.encode(), signing_input.encode(), hashlib.sha256).digest())
         forged = f"{signing_input}.{signature}"
         with pytest.raises(InvalidToken):
             self.make_issuer(clock).verify(forged)

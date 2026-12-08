@@ -7,7 +7,7 @@ composition root e o único módulo autorizado a importar todas as camadas.
 from __future__ import annotations
 
 from collections.abc import Callable
-from typing import AsyncContextManager
+from contextlib import AbstractAsyncContextManager
 
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
@@ -28,7 +28,7 @@ def create_app(
     settings: Settings,
     *,
     container: AppContainer,
-    lifespan: Callable[[FastAPI], AsyncContextManager[None]],
+    lifespan: Callable[[FastAPI], AbstractAsyncContextManager[None]],
     healthcheck: Callable[[], bool],
 ) -> FastAPI:
     app = FastAPI(
@@ -62,8 +62,6 @@ def create_app(
     def healthz() -> JSONResponse:
         if healthcheck():
             return JSONResponse(status_code=200, content={"status": "ok", "database": "up"})
-        return JSONResponse(
-            status_code=503, content={"status": "unavailable", "database": "down"}
-        )
+        return JSONResponse(status_code=503, content={"status": "unavailable", "database": "down"})
 
     return app

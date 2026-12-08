@@ -115,8 +115,17 @@ class RateLimiter(Protocol):
 class AppContainer(Protocol):
     """Portas que a camada HTTP enxerga; a implementação concreta fica na composição."""
 
-    uow_factory: UnitOfWorkFactory
-    hasher: PasswordHasher
-    token_issuer: TokenIssuer
-    clock: Clock
-    rate_limiter: RateLimiter
+    @property
+    def uow_factory(self) -> UnitOfWorkFactory: ...
+
+    @property
+    def hasher(self) -> PasswordHasher: ...
+
+    @property
+    def token_issuer(self) -> TokenIssuer: ...
+
+    @property
+    def clock(self) -> Clock: ...
+
+    @property
+    def rate_limiter(self) -> RateLimiter: ...
